@@ -91,7 +91,7 @@ Conectar los módulos con la placa apagada. Para medir la señal generada, unir 
 
 En un proyecto de simulación para el mismo dispositivo añadir los VHDL de src de una IP y los bancos correspondientes como Simulation Sources. Seleccionar VHDL 2008 y el banco como Simulation Top. Ejecutar Run Behavioral Simulation. Usar proyectos separados para ADC y DAC.
 
-- ADC. tb_FSM_ADC muestra los estados de control. tb_cadencia comprueba el periodo, la trama y DRDY. tb_mav_bloques comprueba valores extremos, pausas, reinicio y VALID. En tb_MAV dejar transcurrir al menos 65,536 ms por bloque. tb_Frecuenciometro_ADC permite observar el cruce de los umbrales y el periodo.
+- ADC. tb_FSM_ADC muestra los estados de control. tb_cadencia comprueba el periodo, la trama y DRDY. En tb_MAV dejar transcurrir al menos 65,536 ms por bloque. tb_Frecuenciometro_ADC permite observar el cruce de los umbrales y el periodo.
 - DAC. Prescaler_TB comprueba la división del reloj, Shift_Register_TB la salida serie y FSM_secuencia_TB la secuencia de control. MemRAM_TB y AddrCtrl_TB ejercitan la memoria y sus direcciones. DAC_Controller_TB e Integracion_sin_Axi_TB reúnen los bloques para observar las tramas y la actualización.
 
 ![Trama del ADC](Documentacion/02_ADC_TRAMA.png)
