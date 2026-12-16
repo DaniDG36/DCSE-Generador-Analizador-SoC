@@ -1,5 +1,7 @@
 # Generación y análisis de señales mediante un sistema SoC
 
+Este repositorio se ha creado y organizado con la ayuda de Codex.
+
 ## 1. Descripción general
 
 El sistema genera una señal periódica y mide su nivel medio y frecuencia. Las dos aplicaciones utilizan la misma configuración de la FPGA. La aplicación básica reproduce una rampa y la avanzada permite cambiar la señal por UART.
