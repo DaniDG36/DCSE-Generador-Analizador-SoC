@@ -20,6 +20,8 @@ Vivado y Vitis 2019.2, VHDL, C para Cortex-A9 y Termite. El dispositivo es el XC
 
 El Processing System (PS) escribe la tabla del DAC y consulta los registros de medida por AXI4-Lite. En la lógica programable (PL), el controlador del DAC lee la RAM cíclicamente. El ADC captura las dos líneas de datos. El MAV acumula 65.536 códigos sin signo en 28 bits y entrega los 12 bits superiores de la suma. Cada bloque dura 65,536 ms. El frecuencímetro emplea histéresis alrededor de 2048, con umbrales de 1948 y 2148. El programa calcula la frecuencia dividiendo 1.000.000 entre el periodo en muestras y trata el valor cero como medida no disponible.
 
+![Diagrama del sistema en IP Integrator](Documentacion/19_BLOCK_DESIGN_GENERAL.png)
+
 ## 6. Conexiones físicas
 
 Direcciones vistas desde la FPGA. El [XDC](Hardware/Constraints/Zybo-Z7-10-Master.xdc) usa LVCMOS33.
@@ -66,7 +68,7 @@ El [programa avanzado](Software/Parte_Avanzada/helloworld.c) recalcula la tabla 
 - Hardware/AXI_IP contiene las dos IP con sus fuentes, controladores, metadatos y drivers. El MAV y el frecuencímetro están en ADC_AXI_1.0/src.
 - Hardware/Block_Design, Hardware/Constraints y Hardware/Scripts contienen el diseño, los pines y los scripts Tcl.
 - Software contiene las dos aplicaciones independientes, cada una con su script de enlace.
-- Simulaciones agrupa los bancos por convertidor. Exportacion incluye un BIT y su XSA.
+- Simulaciones agrupa los bancos por convertidor. Exportacion incluye un BIT y su XSA. Documentacion reúne las capturas.
 
 ## 11. Reconstrucción en Vivado
 
@@ -92,9 +94,16 @@ En un proyecto de simulación para el mismo dispositivo añadir los VHDL de src 
 - ADC. tb_FSM_ADC muestra los estados de control. tb_cadencia comprueba el periodo, la trama y DRDY. En tb_MAV dejar transcurrir al menos 65,536 ms por bloque. tb_Frecuenciometro_ADC permite observar el cruce de los umbrales y el periodo.
 - DAC. Prescaler_TB comprueba la división del reloj, Shift_Register_TB la salida serie y FSM_secuencia_TB la secuencia de control. MemRAM_TB y AddrCtrl_TB ejercitan la memoria y sus direcciones. DAC_Controller_TB e Integracion_sin_Axi_TB reúnen los bloques para observar las tramas y la actualización.
 
+![Trama del ADC](Documentacion/02_ADC_TRAMA.png)
+![Trama del DAC](Documentacion/05_DAC_TRAMA.png)
+![Alternancia en el MAV](Documentacion/12_MAV_ALTERNANCIA.png)
+![Histéresis del frecuencímetro](Documentacion/17_FRECUENCIMETRO_HISTERESIS.png)
+
 ## 15. Resultados experimentales
 
 Para 4096 muestras se registraron periodos próximos a 7373 muestras del ADC y lecturas de 135 Hz. Al reducir la longitud de la tabla se observaron lecturas de 542 Hz y de 1084–1085 Hz. La resolución de un periodo en muestras y la división entera limitan la precisión. Las capturas de laboratorio documentan el comportamiento observado durante el desarrollo. La revisión final del MAV se comprobó en simulación.
+
+![Cambio de frecuencia en Termite](Documentacion/08_Avanzada_Frecuencia.png)
 
 ## 16. Consumo de recursos
 
@@ -104,9 +113,14 @@ Resultados de impl_mav65536.
 |---:|---:|---:|---:|
 | 776 | 1367 | 6 | 0 |
 
+![Utilización](Documentacion/24_UTILIZATION_SUMMARY.png)
+
 ## 17. Temporización, potencia y limitaciones
 
 El informe de rutado da WNS de +0,641 ns y WHS de +0,014 ns en los caminos analizados. La potencia estimada es 1,539 W. Los 34 avisos TIMING-17 señalan elementos secuenciales sin reloj reconocido. Los 20 avisos REQP-1839 afectan al control asíncrono de RAMB36. Queda por revisar la cobertura del reloj dividido y la liberación del reset de memoria. Durante la elaboración RTL también aparecen avisos de desfase DDR y restricciones internas de IP sin celda coincidente.
+
+![Temporización](Documentacion/26_TIMING_SUMMARY.png)
+![Potencia](Documentacion/30_POWER_SUMMARY.png)
 
 ## 18. Documentación
 
